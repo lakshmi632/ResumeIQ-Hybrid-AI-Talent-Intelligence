@@ -1,4 +1,4 @@
-
+# ResumeIQ-Hybrid-AI-Talent-Intelligence
 # ResumeIQ – Hybrid AI Talent Intelligence & Applicant Tracking System
 
 <p align="center">
@@ -431,3 +431,557 @@ ResumeIQ/
 │   └── hybrid_architecture.png
 │
 └── .gitignore
+```
+
+Note: The screenshots directory is intended for the application's demonstration images. The listed image names are suggested organization names; use the actual files you add.
+
+---
+
+## 12. Installation and Setup
+
+Follow these steps to run ResumeIQ locally.
+
+### Prerequisites
+
+Install the following software:
+
+- Python 3.10 or later.
+- Visual Studio Code.
+- Git.
+- Tesseract OCR (optional, required for OCR-based image and scanned-document processing).
+
+### Step 1: Clone the Repository
+
+```bash
+git clone https://github.com/shreyasudheer504-dev/ResumeIQ-Hybrid-AI-Talent-Intelligence.git
+```
+
+### Step 2: Navigate to the Project Directory
+
+```bash
+cd ResumeIQ-Hybrid-AI-Talent-Intelligence
+```
+
+### Step 3: Create a Virtual Environment
+
+```bash
+python -m venv .venv
+```
+
+### Step 4: Activate the Virtual Environment
+
+For Windows PowerShell:
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
+
+### Step 5: Install Dependencies
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+### Step 6: Run the Application
+
+```bash
+python -m streamlit run app.py
+```
+
+The application will be available at:
+
+```text
+http://localhost:8501
+```
+
+---
+
+## 13. Dependencies
+
+The project uses the following Python packages:
+
+```text
+streamlit>=1.32.0
+PyMuPDF>=1.24.0
+pytesseract>=0.3.10
+Pillow>=10.0.0
+python-docx>=1.1.0
+scikit-learn>=1.3.0
+```
+
+Install them using:
+
+```bash
+pip install -r requirements.txt
+```
+
+For scanned PDFs and image-based resumes, install Tesseract OCR separately and configure its executable path if it is not automatically detected.
+
+---
+
+## 14. Supported File Formats
+
+ResumeIQ supports the following resume input formats:
+
+| Format | Extension | Processing |
+|---|---|---|
+| PDF | .pdf | PDF text extraction and OCR support |
+| Microsoft Word | .docx | Document text extraction |
+| Text File | .txt | Direct text extraction |
+| JPEG Image | .jpg, .jpeg | OCR-based extraction |
+| PNG Image | .png | OCR-based extraction |
+
+Scanned PDFs and image-based documents require OCR support.
+
+---
+
+## 15. Sample Workflow
+
+A typical ResumeIQ screening workflow consists of the following steps:
+
+**Step 1 – Open the Dashboard**
+
+View screening statistics and available application modules.
+
+**Step 2 – Select Single Screening**
+
+Upload an individual candidate resume.
+
+**Step 3 – Enter the Job Description**
+
+Paste the job title, responsibilities, required skills, and qualifications.
+
+**Step 4 – Run Hybrid Screening**
+
+The application extracts resume information and calculates the hybrid matching score.
+
+**Step 5 – Review Candidate Analysis**
+
+Examine matched skills, missing skills, ATS health, authenticity indicators, and suitable job roles.
+
+**Step 6 – Generate Evaluation Report**
+
+Download the candidate's hybrid evaluation report.
+
+**Step 7 – Perform Bulk Screening**
+
+Upload multiple resumes against the same job description.
+
+**Step 8 – Compare Candidates**
+
+Review the ranked leaderboard and export the results as a CSV file.
+
+---
+
+## 16. Output and Evaluation
+
+ResumeIQ generates several outputs to support candidate evaluation.
+
+| Output | Description |
+|---|---|
+| Hybrid Match Score | Overall resume and job description alignment. |
+| TF-IDF Score | Lexical similarity. |
+| Semantic Score | Domain and contextual similarity. |
+| Skill Coverage | Percentage of relevant skills identified. |
+| ATS Health Score | Resume structure and readability evaluation. |
+| Matched Skills | Required skills found in the resume. |
+| Missing Skills | Required skills not identified in the resume. |
+| Job Recommendations | Suitable IT and software career paths. |
+| Interview Questions | Questions tailored to the candidate profile. |
+| Bulk Leaderboard | Candidate comparison and ranking. |
+
+The generated scores are algorithmic estimates and should support, rather than replace, human recruitment decisions.
+
+---
+
+## 17. Screenshots
+
+# 📸 Application Screenshots & Feature Documentation
+
+ResumeIQ provides an interactive dashboard for intelligent resume screening, candidate evaluation, skill analysis, career recommendations, and bulk candidate ranking. The following screenshots demonstrate the application's interface, major modules, processing workflow, and generated evaluation results.
+
+All screenshots are stored in the `screenshot/` directory.
+
+## 1. Executive Dashboard
+
+![Executive Dashboard](screenshots/w1.jpeg)
+
+The Executive Dashboard provides an overview of the ResumeIQ workspace and its current screening activity.
+
+**Key features:**
+- Displays the total number of candidates screened.
+- Shows the number of candidates ranked through bulk screening.
+- Displays the average Hybrid Match Score.
+- Tracks Canva detection statistics.
+- Shows the number of indexed IT job roles.
+- Displays the active hybrid matching architecture.
+- Provides recent candidate screening activity.
+
+The dashboard gives users a quick overview of the system's screening performance and available intelligence modules.
+
+## 2. Single Candidate Screening
+
+![Single Candidate Screening](screenshots/w2.jpeg)
+
+The Single Candidate Screening module evaluates one candidate's resume against a target job description.
+
+**Supported formats:**
+- PDF
+- DOCX
+- TXT
+- JPG
+- JPEG
+- PNG
+
+**Key features:**
+- Upload an individual candidate resume.
+- Enter or paste the target job description.
+- Analyze candidate information and technical skills.
+- Calculate the Hybrid Match Score.
+- Evaluate resume compatibility with job requirements.
+- Generate candidate-specific evaluation results.
+
+The system processes the uploaded resume and compares its extracted information with the supplied job description.
+
+## 3. Candidate Profile & Hybrid Match Overview
+
+![Candidate Profile](screenshots/w3.jpeg)
+
+This section presents the extracted candidate profile and the overall matching performance.
+
+**Key features:**
+- Candidate name extraction.
+- Email and phone number extraction.
+- LinkedIn and GitHub information extraction.
+- Resume source and authoring tool information.
+- Overall Hybrid Match Score.
+- Lexical TF-IDF similarity.
+- Semantic similarity.
+- Job description skill coverage.
+- ATS Health Score.
+
+The candidate profile combines personal information and matching metrics into a single evaluation view.
+
+## 4. Resume Authoring Tool & Authenticity Detection
+
+![Resume Authenticity Detection](screenshots/w4.jpeg)
+
+ResumeIQ includes a document forensic analysis module that examines PDF metadata and structural evidence to estimate the resume's originating authoring tool.
+
+**Key features:**
+- PDF Creator and Producer metadata inspection.
+- Document title metadata analysis.
+- XMP metadata inspection.
+- Detection of authoring tool signatures.
+- Identification of Canva, Overleaf/LaTeX, Microsoft Word, and Google Docs indicators.
+- Detection of hidden white-text content.
+- Detection of microscopic keyword stuffing.
+
+The module also displays supporting metadata and structural evidence.
+
+**Important:** Authoring-tool identification is based on available metadata and structural indicators. It is an informed estimate, not a guarantee of the document's original creation history.
+
+## 5. ATS Formatting, Experience & Readability Audit
+
+![ATS Health Audit](screenshots/w5.jpeg)
+
+The ATS audit evaluates the resume's structure, readability, and important professional sections.
+
+**Key features:**
+- ATS Health Score.
+- Experience-level identification.
+- Education information detection.
+- Standard resume section identification.
+- Action verb analysis.
+- Measurable achievement and metric checks.
+- Actionable resume improvement suggestions.
+
+The system also compares the resume against the target job description.
+
+**Job Description Skills Analysis:**
+- Matched skills.
+- Missing required skills.
+- Automatically extracted resume skills.
+- Skill coverage information.
+
+This helps candidates identify missing requirements and improve their resumes.
+
+## 6. AI/ML & Data Science Career Recommendations
+
+![Top Career Recommendations](screenshots/w6.jpeg)
+
+ResumeIQ recommends suitable IT career paths by comparing extracted resume skills with the role database.
+
+The recommendation engine evaluates candidate skills and calculates role suitability percentages.
+
+**Displayed recommendations include:**
+- Data Scientist.
+- AI/ML Engineer.
+
+Each recommendation contains:
+- Role description.
+- Suitability percentage.
+- Matched skills.
+- Missing skills.
+- Skills to learn next.
+- Visual suitability indicator.
+
+The recommendations help candidates understand how their current technical skills align with different career opportunities.
+
+## 7. Additional IT Career Recommendations
+
+![Additional Career Recommendations](screenshots/w7.jpeg)
+
+This section displays additional career recommendations generated by the role recommendation engine.
+
+**Displayed roles include:**
+- Software Developer (SDE).
+- Data Analyst.
+- Python Developer.
+
+For each role, the application displays the candidate's existing skills, missing skills, and suggested learning areas.
+
+This provides a structured skill-development roadmap based on the selected career path.
+
+## 8. Tailored Interview Questions & Evaluation Export
+
+![Interview Questions](screenshots/w8.jpeg)
+
+ResumeIQ generates interview questions based on the candidate's extracted skills, missing job requirements, and recommended career role.
+
+**Key features:**
+- Technical verification questions.
+- Machine Learning-related questions.
+- Deep Learning-related questions.
+- Skill-gap and ramp-up questions.
+- Role-fit questions.
+- Downloadable Hybrid Evaluation Report.
+
+The generated questions help candidates prepare for interviews by focusing on their existing strengths and identified skill gaps.
+
+## 9. Generated Hybrid Evaluation Report
+
+![Hybrid Evaluation Report](screenshots/w9.jpeg)
+
+The system generates a downloadable text-based evaluation report containing the candidate's screening results.
+
+**Report contents:**
+- Candidate information.
+- Resume file details.
+- Extracted contact information.
+- Resume authoring tool information.
+- Hidden text authenticity check.
+- Hybrid matching scores.
+- ATS Health Score.
+- Matched and missing job description skills.
+- Top five recommended IT job roles.
+- Recommended interview questions.
+
+The report provides a consolidated record of the candidate's evaluation.
+
+## 10. Extracted Resume Text & Photo Detection
+
+![Resume Text and Photo Detection](screenshots/w10.jpeg)
+
+This section displays the extracted resume text and image detection information.
+
+**Key features:**
+- Displays extracted resume content.
+- Shows the total number of extracted words.
+- Provides candidate information extracted from the document.
+- Identifies embedded images.
+- Displays image dimensions and detection scores.
+- Identifies the selected candidate profile image.
+
+The extraction and image analysis help the system retrieve candidate information from supported resume formats.
+
+## 11. Bulk Resume Leaderboard – Candidate Upload
+
+![Bulk Resume Upload](screenshots/w13.jpeg)
+
+The Bulk Resume Leaderboard allows recruiters to evaluate multiple candidate resumes against one common job description.
+
+**Key features:**
+- Multiple resume uploads.
+- Supports PDF, DOCX, TXT, JPG, JPEG, and PNG.
+- Single target job description for all candidates.
+- Batch processing of uploaded resumes.
+- Automatic candidate evaluation.
+- Bulk ranking based on Hybrid Match Score.
+
+This module is designed to reduce manual effort when screening multiple applicants.
+
+## 12. Bulk Candidate Ranking & Export
+
+![Bulk Ranking Results](screenshots/w14.jpeg)
+
+After processing the uploaded resumes, ResumeIQ generates a ranked candidate leaderboard.
+
+**Ranking information includes:**
+- Candidate rank.
+- Candidate name.
+- Hybrid Score.
+- TF-IDF similarity.
+- Semantic similarity.
+- ATS Score.
+- Canva detection status.
+- Source authoring tool.
+- Authenticity and duplicate status.
+- Top IT role fit.
+
+The leaderboard organizes candidates according to their calculated matching scores.
+
+Users can also export the ranked leaderboard as a CSV file for further analysis.
+
+## 13. Bulk Matched & Missing Skills Analysis
+
+![Bulk Skills Comparison](screenshots/w15.jpeg)
+![Bulk Skills Comparison](screenshots/w16.jpeg)
+
+This view provides a candidate-wise comparison of the skills extracted from resumes against the target job description.
+
+**Key features:**
+- Matched job description skills.
+- Missing job description skills.
+- Candidate-specific skill comparison.
+- Resume filename identification.
+
+This allows recruiters to identify candidates who satisfy the technical requirements and understand the skills each applicant lacks.
+
+## 14. IT Role & Skill Catalog
+
+![IT Role and Skill Catalog](screenshots/w17.jpeg)
+
+The IT Role & Skill Catalog contains the technical skill information used by the career recommendation engine.
+
+**Key features:**
+- Displays 22 supported IT and Software career paths.
+- Filters roles by IT domain.
+- Searches by job role or technical skill.
+- Displays role descriptions.
+- Separates core skills and supporting skills.
+- Uses weighted skill information for recommendation calculations.
+
+Core skills carry a higher weight than supporting skills in the role recommendation system.
+
+This catalog helps users understand the skill requirements associated with different IT career paths.
+
+## 15. Hybrid Architecture & Methodology
+
+![Hybrid Architecture](screenshots/w18.jpeg)
+
+This section explains the technical architecture and four major stages of the ResumeIQ screening pipeline.
+
+### Stage 1: Multi-Format Ingestion & Layout-Aware Profile Extraction
+
+Extracts text and metadata from PDF, DOCX, TXT, and OCR-supported image resumes.
+
+The system also uses layout-related information to improve candidate name extraction from complex resume templates.
+
+### Stage 2: Hybrid 3-Layer Matching Engine
+
+Combines three matching components:
+
+- Lexical TF-IDF Cosine Similarity – 45%.
+- Semantic / Domain Concept-Cluster Similarity – 35%.
+- Weighted Job Description Skill Coverage – 20%.
+
+The combined score evaluates both exact technical skill matches and broader domain relevance.
+
+### Stage 3: Authoring Tool & Anti-Spoofing Forensics
+
+Analyzes PDF Creator/Producer metadata, XMP streams, and structural indicators to identify possible authoring tools.
+
+It also scans text for hidden white-text and microscopic keyword stuffing.
+
+### Stage 4: 22-Role IT Career Recommender & Batch Analysis
+
+Maps extracted technical skills against 22 IT and Software career paths.
+
+The system recommends suitable roles, identifies skill gaps, generates tailored interview questions, and supports duplicate-resume checks in bulk uploads.
+
+---
+
+## Application Highlights
+
+| Module | Main Function |
+|---|---|
+| Executive Dashboard | Screening overview and activity |
+| Single Screening | Individual resume evaluation |
+| Candidate Profile | Extracted candidate information |
+| Hybrid Matching | Three-layer resume matching |
+| ATS Audit | Formatting and readability evaluation |
+| Document Forensics | Authoring tool and hidden-text analysis |
+| Career Recommendation | Top-five IT role recommendations |
+| Interview Preparation | Tailored interview questions |
+| Bulk Leaderboard | Multiple candidate ranking |
+| Skill Catalog | 22 IT role skill database |
+| Report Export | TXT and CSV evaluation exports |
+
+**ResumeIQ – Hybrid AI Talent Intelligence & Applicant Tracking System**
+
+An intelligent resume screening and career intelligence platform designed to support candidate evaluation, skill-gap analysis, and recruitment workflows.
+
+## 18. Future Enhancements
+
+Potential future improvements include:
+
+- Integration with transformer-based semantic embedding models.
+- Advanced NLP-based candidate profile extraction.
+- Persistent candidate database and screening history.
+- Recruiter authentication and role-based access control.
+- Resume comparison across multiple job descriptions.
+- Cloud deployment and scalable document processing.
+- Advanced duplicate resume and similarity analysis.
+- Automated interview scheduling.
+- Explainable AI visualizations for candidate evaluation.
+- Integration with external recruitment platforms.
+
+---
+
+## 19. Limitations
+
+- Matching scores depend on resume quality, text extraction, and the available job description.
+- Semantic matching is based on the implemented domain concept-cluster approach and should not be interpreted as a universal understanding of every skill.
+- OCR accuracy may vary depending on image quality and document layout.
+- Document metadata and authoring-tool detection are heuristic-based and may be affected by PDF re-exporting or editing.
+- ATS scores are indicative assessments, not scores from an official commercial ATS platform.
+- Candidate recommendations should be reviewed by a human recruiter before making employment decisions.
+
+---
+
+## 20. Author
+
+**Lakshmi Priya P V**
+
+Computer Science and Engineering
+
+APJ Abdul Kalam Technological University (KTU)
+
+MES College of Engineering
+
+**Areas of Interest:**
+
+- Artificial Intelligence
+- Machine Learning
+- Data Science
+- Python Development
+- Natural Language Processing
+
+**Connect With Me**
+
+- LinkedIn: https://www.linkedin.com/in/lakshmi-priya-p-v-a37423360/
+- GitHub: https://github.com/lakshmi632
+
+---
+
+## Acknowledgements
+
+This project was developed as an academic and technical initiative to explore the application of Artificial Intelligence, Machine Learning, Natural Language Processing, and document analysis techniques in recruitment and talent intelligence.
+
+---
+
+<p align="center">
+  <strong>ResumeIQ – Making Resume Screening Smarter Through Hybrid AI</strong>
+</p>
+convert this readme into my name Lakshmi priya P V
