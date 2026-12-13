@@ -1,4 +1,4 @@
-# ResumeIQ-Hybrid-AI-Talent-Intelligence
+
 # ResumeIQ – Hybrid AI Talent Intelligence & Applicant Tracking System
 
 <p align="center">
