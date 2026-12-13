@@ -984,4 +984,3 @@ This project was developed as an academic and technical initiative to explore th
 <p align="center">
   <strong>ResumeIQ – Making Resume Screening Smarter Through Hybrid AI</strong>
 </p>
-convert this readme into my name Lakshmi priya P V
